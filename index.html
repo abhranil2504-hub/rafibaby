@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+<title>For Rafii</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+
+<style>
+.page{
+    position:fixed;
+    inset:0;
+    display:none;
+}
+
+.page.active{
+    display:block;
+}
+</style>
+
+</head>
+
+<body>
+
+<audio id="bgMusic" autoplay loop>
+    <source src="music/song.mp3" type="audio/mpeg">
+</audio>
+
+<!-- OPENING PAGE -->
+
+<div id="opening" class="page active">
+
+<div class="screen">
+
+<img src="images/opening.png" class="bg">
+
+<a href="#" class="envelope-btn"
+onclick="showPage('welcome')"></a>
+
+</div>
+
+</div>
+
+<!-- WELCOME PAGE -->
+
+<div id="welcome" class="page">
+
+<div class="screen">
+
+<img src="images/welcome.png" class="bg">
+
+<a href="#" class="welcome-arrow"
+onclick="showPage('home')"></a>
+
+</div>
+
+</div>
+
+<!-- HOME PAGE -->
+
+<div id="home" class="page">
+
+<div class="screen">
+
+<img src="images/home.png" class="bg">
+<a href="#" class="back-btn"
+onclick="showPage('welcome')"></a>
+
+<a href="#" class="openwhen-btn"
+onclick="showPage('openwhen')"></a>
+
+<a href="#" class="reasons-btn"
+onclick="showPage('reasons')"></a>
+
+<a href="#" class="days-btn"
+onclick="showPage('days')"></a>
+
+<a href="#" class="promises-btn"
+onclick="showPage('promises')"></a>
+
+<a href="#" class="notes-btn"
+onclick="showPage('notes')"></a>
+
+<a href="#" class="galaxy-btn"
+onclick="showPage('galaxy')"></a>
+
+</div>
+
+</div>
+
+<!-- OPEN WHEN PAGE -->
+
+<div id="openwhen" class="page">
+
+<div class="screen">
+
+<img src="images/openwhen.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+<a href="#" class="happy-btn"
+onclick="showPage('happy')"></a>
+
+<a href="#" class="sad-btn"
+onclick="showPage('sad')"></a>
+
+<a href="#" class="stressed-btn"
+onclick="showPage('stressed')"></a>
+
+<a href="#" class="hug-btn"
+onclick="showPage('hug')"></a>
+
+<a href="#" class="miss-btn"
+onclick="showPage('missme')"></a>
+
+<a href="#" class="smile-btn"
+onclick="showPage('smile')"></a>
+
+<a href="#" class="sleep-btn"
+onclick="showPage('sleep')"></a>
+
+</div>
+
+</div>
+
+<!-- HAPPY -->
+
+<div id="happy" class="page">
+
+<div class="screen">
+
+<img src="images/happy.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- SAD -->
+
+<div id="sad" class="page">
+
+<div class="screen">
+
+<img src="images/sad.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- STRESSED -->
+
+<div id="stressed" class="page">
+
+<div class="screen">
+
+<img src="images/stressed.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- HUG -->
+
+<div id="hug" class="page">
+
+<div class="screen">
+
+<img src="images/hug.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- MISS ME -->
+
+<div id="missme" class="page">
+
+<div class="screen">
+
+<img src="images/missme.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- SMILE -->
+
+<div id="smile" class="page">
+
+<div class="screen">
+
+<img src="images/smile.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+
+<!-- SLEEP -->
+
+<div id="sleep" class="page">
+
+<div class="screen">
+
+<img src="images/sleep.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('openwhen')"></a>
+
+</div>
+
+</div>
+<!-- REASONS PAGE -->
+
+<div id="reasons" class="page">
+
+<div class="screen">
+
+<img src="images/reasons.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+<div id="reasonText" class="reason-text"></div>
+
+<button class="tap-btn"
+onclick="showReason()"></button>
+
+</div>
+
+</div>
+
+<!-- DAYS PAGE -->
+
+<div id="days" class="page">
+
+<div class="screen">
+
+<img src="images/days.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+<div class="days-number"
+id="daysCounter"></div>
+
+<a href="#"
+class="back-home-btn"
+onclick="showPage('home')"></a>
+
+</div>
+
+</div>
+
+<!-- NOTES PAGE -->
+
+<div id="notes" class="page">
+
+<div class="screen">
+
+<img src="images/notes.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+</div>
+
+</div>
+
+<!-- PROMISES PAGE -->
+
+<div id="promises" class="page">
+
+<div class="screen">
+
+<img src="images/promises.png" class="bg">
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+</div>
+
+</div>
+
+<!-- GALAXY PAGE -->
+
+<div id="galaxy" class="page">
+
+<div class="screen">
+
+<video id="galaxyVideo"
+class="bg-video"
+autoplay
+muted
+playsinline>
+
+<source src="videos/galaxy.mp4"
+type="video/mp4">
+
+</video>
+
+<a href="#" class="back-btn"
+onclick="showPage('home')"></a>
+
+<a href="#"
+class="universe-btn"
+onclick="showPage('universe')"></a>
+
+<a href="#"
+class="dreams-btn"
+onclick="showPage('dreams')"></a>
+
+<a href="#"
+class="treasures-btn"
+onclick="showPage('treasure')"></a>
+
+<a href="#"
+class="takeme-btn"
+onclick="showPage('takeme')"></a>
+
+</div>
+
+</div>
+
+<!-- UNIVERSE -->
+
+<div id="universe" class="page">
+
+<div class="screen">
+
+<video class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source src="videos/universe.mp4"
+type="video/mp4">
+
+</video>
+
+<a href="#" class="back-btn"
+onclick="showPage('galaxy')"></a>
+
+</div>
+
+</div>
+
+<!-- DREAMS -->
+
+<div id="dreams" class="page">
+
+<div class="screen">
+
+<video class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source src="videos/dream.mp4"
+type="video/mp4">
+
+</video>
+
+<a href="#" class="back-btn"
+onclick="showPage('galaxy')"></a>
+
+</div>
+
+</div>
+
+<!-- TREASURE -->
+
+<div id="treasure" class="page">
+
+<div class="screen">
+
+<video class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source src="videos/treasure.mp4"
+type="video/mp4">
+
+</video>
+
+<a href="#" class="back-btn"
+onclick="showPage('galaxy')"></a>
+
+</div>
+
+</div>
+
+<!-- TAKE ME -->
+
+<div id="takeme" class="page">
+
+<div class="screen">
+
+<video class="bg-video"
+autoplay
+muted
+loop
+playsinline>
+
+<source src="videos/takeme.mp4"
+type="video/mp4">
+
+</video>
+
+<a href="#" class="back-btn"
+onclick="showPage('galaxy')"></a>
+
+</div>
+
+</div>
+<script>
+
+// PAGE SWITCHING
+
+function showPage(pageId){
+
+    document
+    .querySelectorAll(".page")
+    .forEach(page => {
+
+        page.classList.remove("active");
+
+    });
+
+    document
+    .getElementById(pageId)
+    .classList.add("active");
+
+}
+
+
+// MUSIC
+
+const music =
+document.getElementById("bgMusic");
+
+music.volume = 0.4;
+
+document.addEventListener("click", () => {
+
+    music.play().catch(() => {});
+
+}, { once:true });
+
+
+// DAYS COUNTER
+
+const startValue = 85;
+
+const startDate =
+new Date("2026-06-06");
+
+const today =
+new Date();
+
+const daysPassed =
+Math.floor(
+
+(today - startDate)
+/
+(1000 * 60 * 60 * 24)
+
+);
+
+const counter =
+document.getElementById("daysCounter");
+
+if(counter){
+
+counter.textContent =
+startValue + daysPassed;
+
+}
+
+
+// REASONS
+
+const reasons = [
+"Your smile makes everything feel lighter ",
+"You bring peace into my chaos ",
+"I love how you care about small things ",
+"You make ordinary days feel special ",
+"I love the way you laugh ",
+"You are my favorite notification ",
+"I love how you understand me without words ",
+"You make my heart feel calm ",
+"I love your kind nature ",
+"You are the reason I smile randomly ",
+"I love how you talk to me ",
+"You make everything feel okay ",
+"I love your presence in my life ",
+"You are my comfort zone ",
+"I love the way you think ",
+"You make my world brighter ",
+"I love how you support me ",
+"You are my happy place ",
+"I love your honesty ",
+"You make life feel easier ",
+"I love how you stay with me ",
+"You are my favorite person to talk to ",
+"I love your soft heart ",
+"You make every moment better ",
+"I love how you listen to me ",
+"You are my peace ",
+"I love your energy ",
+"You make my heart feel warm ",
+"I love your sweetness ",
+"You are my daily happiness ",
+"I love how you never judge me ",
+"You make me feel important ",
+"I love your uniqueness ",
+"You are my little world ",
+"I love your caring attitude ",
+"You make me feel safe ",
+"I love how you motivate me ",
+"You are my sunshine ",
+"I love your beautiful mind ",
+"You make everything worth it ",
+"I love how you stay real ",
+"You are my favorite thought ",
+"I love your vibes ",
+"You make me feel complete ",
+"I love how you notice small details ",
+"You are my emotional home ",
+"I love your patience ",
+"You make my stress disappear ",
+"I love how you stay kind ",
+"You are my reason to smile ",
+"I love your support ",
+"You make everything better just by being there ",
+"I love how you make me feel understood ",
+"You are my calm in storms ",
+"I love your cuteness ",
+"You make my day instantly better ",
+"I love how you inspire me ",
+"You are my favorite feeling ",
+"I love your simplicity ",
+"You make life more meaningful ",
+"I love how you never give up on me ",
+"You are my comfort thought ",
+"I love your voice in my head ",
+"You make me feel lucky ",
+"I love how you care deeply ",
+"You are my safe space ",
+"I love your attention ",
+"You make everything feel right ",
+"I love how you stay close ",
+"You are my happiness source ",
+"I love your smile energy ",
+"You make my heart race happily ",
+"I love how you exist in my life ",
+"You are my favorite reason ",
+"I love your kindness in everything ",
+"You make me feel valued ",
+"I love how you brighten my mood ",
+"You are my daily peace ",
+"I love your sweet words ",
+"You make my world soft ",
+"I love how you calm me down ",
+"You are my emotional support ",
+"I love your way of loving ",
+"You make me feel seen ",
+"I love how you care about me ",
+"You are my heart is home ",
+"I love your beautiful soul ",
+"You make everything feel okay again ",
+"I love how you stay genuine ",
+"You are my favorite comfort ",
+"I love your glow ",
+"You make my life better daily ",
+"I love how you trust me ",
+"You are my safe feeling ",
+"I love your little habits ",
+"You make me feel happy inside ",
+"I love how you always try ",
+"You are my best thought ",
+"I love your gentle nature ",
+"You make my heart soft ",
+"I love how you stay sweet ",
+"You are my favorite person ever ",
+"I love your way of smiling ",
+"You make my world complete ",
+"I love how you stay with me in thoughts ",
+"You are my peace of mind ",
+"I love your caring eyes ",
+"You make everything feel easier ",
+"I love how you make me better ",
+"You are my favorite reason to smile ",
+"I love your warmth ",
+"You make my heart feel alive ",
+"I love how you matter to me ",
+"You are my everything feeling ",
+"I love your adorable moments ",
+"You make life feel beautiful ",
+"I love how you stay in my thoughts ",
+"You are my heart beat ",
+"I love your presence always ",
+"You make me feel loved without effort ",
+"I love how you never change ",
+"You are my calm person ",
+"I love your gentle smile ",
+"You make everything brighter inside me ",
+"I love how you are you ",
+"You are my special person ",
+"I love your soft voice ",
+"You make my world feel right ",
+"I love how you stay in my heart ",
+"You are my favorite reality ",
+"I love your kindness always ",
+"You make my life feel warm ",
+"I love how you make me smile easily ",
+"You are my emotional peace ",
+"I love your sweet nature ",
+"You make everything feel lighter in life ",
+"I love how you stay strong ",
+"You are my comfort forever ",
+"I love your little laughs ",
+"You make my heart feel safe ",
+"I love how you care even in silence ",
+"You are my favorite connection ",
+"I love your beautiful energy ",
+"You make me feel home ",
+"I love how you understand my silence ",
+"You are my reason for happiness ",
+"I love your pure heart ",
+"You make my life glow ",
+"I love how you stay real with me ",
+"You are my favorite feeling alive ",
+"I love your emotional depth ",
+"You make everything feel better always ",
+"I love how you are my person ",
+"You are my heart’s favorite place ",
+"I love your way of being ",
+"You make my world peaceful ",
+"I love how you are always there ",
+"You are my forever comfort ",
+"I love your sweet presence ",
+"You make my heart smile endlessly ",
+"You make every memory feel special ",
+"I love the way you care for others ",
+"You are the first person I want to tell things to ",
+"I love how you make me laugh ",
+"You make even boring days fun ",
+"I love your beautiful heart ",
+"You are my favorite hello ",
+"I love your little expressions ",
+"You make me feel understood ",
+"I love how excited you get about things ",
+"You are my favorite part of the day ",
+"I love your random thoughts ",
+"You make me want to be a better person ",
+"I love how genuine you are ",
+"You are my biggest comfort ",
+"I love your sense of humor ",
+"You make every conversation memorable ",
+"I love how thoughtful you are ",
+"You are my favorite distraction ",
+"I love the way you look at the world ",
+"You make my worries feel smaller ",
+"I love how much love you have to give ",
+"You are the prettiest part of my life ",
+"I love your adorable reactions ",
+"You make my heart feel full ",
+"I love how patient you are with me ",
+"You are my favorite chapter ",
+"I love your little quirks ",
+"You make every day worth looking forward to ",
+"I love how you remember small things about me ",
+"You are my sweetest habit ",
+"I love your endless kindness ",
+"You make me smile without even trying ",
+"I love how comfortable I am around you ",
+"You are my favorite coincidence ",
+"I love the way you make me feel important ",
+"You make my heart skip a beat ",
+"I love how naturally amazing you are ",
+"You are my favorite dream come true ",
+"I love the happiness you bring into my life ",
+"You make every second with you precious ",
+"I love how you make me feel at home ",
+"You are my favorite blessing ",
+"I love your beautiful personality ",
+"You make life feel magical ",
+"I love how caring you are even on hard days ",
+"You are my favorite story ",
+"I love how you always stay yourself ",
+"You make my world a happier place "
+]
+
+function showReason(){
+
+const random =
+
+reasons[
+Math.floor(
+Math.random() *
+reasons.length
+)
+];
+
+document.getElementById(
+"reasonText"
+).innerText = random;
+
+}
+
+
+// GALAXY VIDEO LOOP
+
+const galaxyVideo =
+document.getElementById(
+"galaxyVideo"
+);
+
+if(galaxyVideo){
+
+galaxyVideo.addEventListener(
+"timeupdate",
+() => {
+
+if(
+galaxyVideo.currentTime >= 3
+){
+
+galaxyVideo.currentTime = 0;
+galaxyVideo.play();
+
+}
+
+});
+
+}
+
+</script>
+
+</body>
+</html>
